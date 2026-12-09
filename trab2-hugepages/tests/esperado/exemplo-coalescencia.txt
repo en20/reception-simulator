@@ -1,0 +1,27 @@
+> init 48
+Memória inicializada com 48 bytes (1 bloco livre @0 +48B)
+> alloc 8 first
+Alocado id=1 @0 +8B (first fit, buraco @0 +48B)
+> alloc 8 first
+Alocado id=2 @8 +8B (first fit, buraco @8 +40B)
+> alloc 8 first
+Alocado id=3 @16 +8B (first fit, buraco @16 +32B)
+> alloc 8 first
+Alocado id=4 @24 +8B (first fit, buraco @24 +24B)
+> alloc 8 first
+Alocado id=5 @32 +8B (first fit, buraco @32 +16B)
+> freeid 2
+Liberado id=2 @8 +8B
+> freeid 4
+Liberado id=4 @24 +8B
+> alloc 20 first
+Erro: sem espaço contíguo para 20 bytes (livre total: 24, maior buraco: 8)
+> freeid 3
+Liberado id=3 @16 +8B | coalescência com @8 +8B e @24 +8B -> buraco @8 +24B
+> alloc 20 first
+Alocado id=6 @8 +20B (first fit, buraco @8 +24B)
+> freeaddr 0
+Liberado id=1 @0 +8B
+> defrag opt
+Defrag OPT (k=2, em empate com k=0, k=1): blocos movidos: 2 | memória deslocada: 28 B
+Layout final: id=6 @0 +20B, id=5 @20 +8B

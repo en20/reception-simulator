@@ -1,0 +1,24 @@
+> init 64
+Memória inicializada com 64 bytes (1 bloco livre @0 +64B)
+> alloc 10 first
+Alocado id=1 @0 +10B (first fit, buraco @0 +64B)
+> alloc 8 first
+Alocado id=2 @10 +8B (first fit, buraco @10 +54B)
+> freeid 2
+Liberado id=2 @10 +8B | coalescência com @18 +46B -> buraco @10 +54B
+> alloc 6 best
+Alocado id=3 @10 +6B (best fit, buraco @10 +54B)
+> show
+Mapa de Memória (64 bytes)
+------------------------------------------------------------------
+[################................................................]
+[1111111111333333................................................]
+------------------------------------------------------------------
+
+Blocos ativos: [id=1] @0 +10B (usado=10B) | [id=3] @10 +6B (usado=6B)
+== Estatísticas ==
+Tamanho total: 64 bytes
+Ocupado: 16 bytes | Livre: 48 bytes
+Buracos (fragmentação externa): 1
+Maior buraco livre: 48 bytes
+Uso efetivo: 25.00%

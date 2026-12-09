@@ -1,0 +1,106 @@
+> alloc 4 first
+Erro: memória não inicializada (use init <tamanho> primeiro)
+> show
+Erro: memória não inicializada (use init <tamanho> primeiro)
+> init 0
+Erro: o tamanho da memória deve ser um inteiro positivo
+> init 200
+Memória inicializada com 200 bytes (1 bloco livre @0 +200B)
+> alloc 0 first
+Erro: o tamanho do bloco deve ser um inteiro positivo
+> alloc 10 foo
+Erro: algoritmo inválido 'foo' (use first, best, worst ou next)
+> alloc 10
+Erro: uso correto: alloc <tamanho> <first|best|worst|next>
+> freeid 99
+Erro: não existe bloco alocado com id=99
+> freeaddr 3
+Erro: o endereço 3 não é o início de um bloco alocado
+> defrag xyz
+Erro: opção de defrag inválida 'xyz' (use init, end ou opt)
+> bogus 1 2
+Erro: comando desconhecido 'bogus' (digite help para ver os comandos)
+> stats extra
+Erro: uso correto: stats
+> alloc 30 first
+Alocado id=1 @0 +30B (first fit, buraco @0 +200B)
+> alloc 30 best
+Alocado id=2 @30 +30B (best fit, buraco @30 +170B)
+> alloc 30 worst
+Alocado id=3 @60 +30B (worst fit, buraco @60 +140B)
+> alloc 30 next
+Alocado id=4 @90 +30B (next fit, buraco @90 +110B) | ponteiro: @90 -> @120
+> alloc 30 next
+Alocado id=5 @120 +30B (next fit, buraco @120 +80B) | ponteiro: @120 -> @150
+> alloc 30 next
+Alocado id=6 @150 +30B (next fit, buraco @150 +50B) | ponteiro: @150 -> @180
+> alloc 30 next
+Erro: sem espaço contíguo para 30 bytes (livre total: 20, maior buraco: 20)
+> freeid 2
+Liberado id=2 @30 +30B
+> freeid 4
+Liberado id=4 @90 +30B
+> alloc 25 best
+Alocado id=7 @30 +25B (best fit, buraco @30 +30B)
+> alloc 25 worst
+Alocado id=8 @90 +25B (worst fit, buraco @90 +30B)
+> alloc 25 next
+Erro: sem espaço contíguo para 25 bytes (livre total: 30, maior buraco: 20)
+> freeaddr 0
+Liberado id=1 @0 +30B
+> show
+Mapa de Memória (200 bytes)
+     ------------------------------------------------------------------
+  @0 [..............................#########################.....####]
+     [..............................7777777777777777777777777.....3333]
+ @64 [###################################################.....########]
+     [333333333333333333333333338888888888888888888888888.....55555555]
+@128 [####################################################............]
+     [5555555555555555555555666666666666666666666666666666............]
+@192 [........]
+     [........]
+     ------------------------------------------------------------------
+
+Blocos ativos: [id=7] @30 +25B (usado=25B) | [id=3] @60 +30B (usado=30B) | [id=8] @90 +25B (usado=25B) | [id=5] @120 +30B (usado=30B) | [id=6] @150 +30B (usado=30B)
+== Estatísticas ==
+Tamanho total: 200 bytes
+Ocupado: 140 bytes | Livre: 60 bytes
+Buracos (fragmentação externa): 4
+Maior buraco livre: 30 bytes
+Uso efetivo: 70.00%
+> defrag init
+Defrag INIT: blocos movidos: 5 | memória deslocada: 140 B
+Layout final: id=7 @60 +25B, id=3 @85 +30B, id=8 @115 +25B, id=5 @140 +30B, id=6 @170 +30B
+> show
+Mapa de Memória (200 bytes)
+     ------------------------------------------------------------------
+  @0 [............................................................####]
+     [............................................................7777]
+ @64 [################################################################]
+     [7777777777777777777773333333333333333333333333333338888888888888]
+@128 [################################################################]
+     [8888888888885555555555555555555555555555556666666666666666666666]
+@192 [########]
+     [66666666]
+     ------------------------------------------------------------------
+
+Blocos ativos: [id=7] @60 +25B (usado=25B) | [id=3] @85 +30B (usado=30B) | [id=8] @115 +25B (usado=25B) | [id=5] @140 +30B (usado=30B) | [id=6] @170 +30B (usado=30B)
+== Estatísticas ==
+Tamanho total: 200 bytes
+Ocupado: 140 bytes | Livre: 60 bytes
+Buracos (fragmentação externa): 1
+Maior buraco livre: 60 bytes
+Uso efetivo: 70.00%
+> defrag end
+Defrag END: blocos movidos: 5 | memória deslocada: 140 B
+Layout final: id=7 @0 +25B, id=3 @25 +30B, id=8 @55 +25B, id=5 @80 +30B, id=6 @110 +30B
+> defrag opt
+Defrag OPT (k=5): blocos movidos: 0 | memória deslocada: 0 B
+Layout final: id=7 @0 +25B, id=3 @25 +30B, id=8 @55 +25B, id=5 @80 +30B, id=6 @110 +30B
+> stats
+== Estatísticas ==
+Tamanho total: 200 bytes
+Ocupado: 140 bytes | Livre: 60 bytes
+Buracos (fragmentação externa): 1
+Maior buraco livre: 60 bytes
+Uso efetivo: 70.00%

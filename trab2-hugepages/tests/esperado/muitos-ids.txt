@@ -1,0 +1,243 @@
+> init 128
+Memória inicializada com 128 bytes (1 bloco livre @0 +128B)
+> alloc 1 first
+Alocado id=1 @0 +1B (first fit, buraco @0 +128B)
+> alloc 1 first
+Alocado id=2 @1 +1B (first fit, buraco @1 +127B)
+> alloc 1 first
+Alocado id=3 @2 +1B (first fit, buraco @2 +126B)
+> alloc 1 first
+Alocado id=4 @3 +1B (first fit, buraco @3 +125B)
+> alloc 1 first
+Alocado id=5 @4 +1B (first fit, buraco @4 +124B)
+> alloc 1 first
+Alocado id=6 @5 +1B (first fit, buraco @5 +123B)
+> alloc 1 first
+Alocado id=7 @6 +1B (first fit, buraco @6 +122B)
+> alloc 1 first
+Alocado id=8 @7 +1B (first fit, buraco @7 +121B)
+> alloc 1 first
+Alocado id=9 @8 +1B (first fit, buraco @8 +120B)
+> alloc 1 first
+Alocado id=10 @9 +1B (first fit, buraco @9 +119B)
+> alloc 1 first
+Alocado id=11 @10 +1B (first fit, buraco @10 +118B)
+> alloc 1 first
+Alocado id=12 @11 +1B (first fit, buraco @11 +117B)
+> alloc 1 first
+Alocado id=13 @12 +1B (first fit, buraco @12 +116B)
+> alloc 1 first
+Alocado id=14 @13 +1B (first fit, buraco @13 +115B)
+> alloc 1 first
+Alocado id=15 @14 +1B (first fit, buraco @14 +114B)
+> alloc 1 first
+Alocado id=16 @15 +1B (first fit, buraco @15 +113B)
+> alloc 1 first
+Alocado id=17 @16 +1B (first fit, buraco @16 +112B)
+> alloc 1 first
+Alocado id=18 @17 +1B (first fit, buraco @17 +111B)
+> alloc 1 first
+Alocado id=19 @18 +1B (first fit, buraco @18 +110B)
+> alloc 1 first
+Alocado id=20 @19 +1B (first fit, buraco @19 +109B)
+> alloc 1 first
+Alocado id=21 @20 +1B (first fit, buraco @20 +108B)
+> alloc 1 first
+Alocado id=22 @21 +1B (first fit, buraco @21 +107B)
+> alloc 1 first
+Alocado id=23 @22 +1B (first fit, buraco @22 +106B)
+> alloc 1 first
+Alocado id=24 @23 +1B (first fit, buraco @23 +105B)
+> alloc 1 first
+Alocado id=25 @24 +1B (first fit, buraco @24 +104B)
+> alloc 1 first
+Alocado id=26 @25 +1B (first fit, buraco @25 +103B)
+> alloc 1 first
+Alocado id=27 @26 +1B (first fit, buraco @26 +102B)
+> alloc 1 first
+Alocado id=28 @27 +1B (first fit, buraco @27 +101B)
+> alloc 1 first
+Alocado id=29 @28 +1B (first fit, buraco @28 +100B)
+> alloc 1 first
+Alocado id=30 @29 +1B (first fit, buraco @29 +99B)
+> alloc 1 first
+Alocado id=31 @30 +1B (first fit, buraco @30 +98B)
+> alloc 1 first
+Alocado id=32 @31 +1B (first fit, buraco @31 +97B)
+> alloc 1 first
+Alocado id=33 @32 +1B (first fit, buraco @32 +96B)
+> alloc 1 first
+Alocado id=34 @33 +1B (first fit, buraco @33 +95B)
+> alloc 1 first
+Alocado id=35 @34 +1B (first fit, buraco @34 +94B)
+> alloc 1 first
+Alocado id=36 @35 +1B (first fit, buraco @35 +93B)
+> alloc 1 first
+Alocado id=37 @36 +1B (first fit, buraco @36 +92B)
+> alloc 1 first
+Alocado id=38 @37 +1B (first fit, buraco @37 +91B)
+> alloc 1 first
+Alocado id=39 @38 +1B (first fit, buraco @38 +90B)
+> alloc 1 first
+Alocado id=40 @39 +1B (first fit, buraco @39 +89B)
+> alloc 1 first
+Alocado id=41 @40 +1B (first fit, buraco @40 +88B)
+> alloc 1 first
+Alocado id=42 @41 +1B (first fit, buraco @41 +87B)
+> alloc 1 first
+Alocado id=43 @42 +1B (first fit, buraco @42 +86B)
+> alloc 1 first
+Alocado id=44 @43 +1B (first fit, buraco @43 +85B)
+> alloc 1 first
+Alocado id=45 @44 +1B (first fit, buraco @44 +84B)
+> alloc 1 first
+Alocado id=46 @45 +1B (first fit, buraco @45 +83B)
+> alloc 1 first
+Alocado id=47 @46 +1B (first fit, buraco @46 +82B)
+> alloc 1 first
+Alocado id=48 @47 +1B (first fit, buraco @47 +81B)
+> alloc 1 first
+Alocado id=49 @48 +1B (first fit, buraco @48 +80B)
+> alloc 1 first
+Alocado id=50 @49 +1B (first fit, buraco @49 +79B)
+> alloc 1 first
+Alocado id=51 @50 +1B (first fit, buraco @50 +78B)
+> alloc 1 first
+Alocado id=52 @51 +1B (first fit, buraco @51 +77B)
+> alloc 1 first
+Alocado id=53 @52 +1B (first fit, buraco @52 +76B)
+> alloc 1 first
+Alocado id=54 @53 +1B (first fit, buraco @53 +75B)
+> alloc 1 first
+Alocado id=55 @54 +1B (first fit, buraco @54 +74B)
+> alloc 1 first
+Alocado id=56 @55 +1B (first fit, buraco @55 +73B)
+> alloc 1 first
+Alocado id=57 @56 +1B (first fit, buraco @56 +72B)
+> alloc 1 first
+Alocado id=58 @57 +1B (first fit, buraco @57 +71B)
+> alloc 1 first
+Alocado id=59 @58 +1B (first fit, buraco @58 +70B)
+> alloc 1 first
+Alocado id=60 @59 +1B (first fit, buraco @59 +69B)
+> alloc 1 first
+Alocado id=61 @60 +1B (first fit, buraco @60 +68B)
+> alloc 1 first
+Alocado id=62 @61 +1B (first fit, buraco @61 +67B)
+> alloc 1 first
+Alocado id=63 @62 +1B (first fit, buraco @62 +66B)
+> alloc 1 first
+Alocado id=64 @63 +1B (first fit, buraco @63 +65B)
+> alloc 1 first
+Alocado id=65 @64 +1B (first fit, buraco @64 +64B)
+> alloc 1 first
+Alocado id=66 @65 +1B (first fit, buraco @65 +63B)
+> alloc 1 first
+Alocado id=67 @66 +1B (first fit, buraco @66 +62B)
+> alloc 1 first
+Alocado id=68 @67 +1B (first fit, buraco @67 +61B)
+> alloc 1 first
+Alocado id=69 @68 +1B (first fit, buraco @68 +60B)
+> alloc 1 first
+Alocado id=70 @69 +1B (first fit, buraco @69 +59B)
+> freeid 1
+Liberado id=1 @0 +1B
+> freeid 3
+Liberado id=3 @2 +1B
+> freeid 5
+Liberado id=5 @4 +1B
+> freeid 7
+Liberado id=7 @6 +1B
+> freeid 9
+Liberado id=9 @8 +1B
+> freeid 11
+Liberado id=11 @10 +1B
+> freeid 13
+Liberado id=13 @12 +1B
+> freeid 15
+Liberado id=15 @14 +1B
+> freeid 17
+Liberado id=17 @16 +1B
+> freeid 19
+Liberado id=19 @18 +1B
+> freeid 21
+Liberado id=21 @20 +1B
+> freeid 23
+Liberado id=23 @22 +1B
+> freeid 25
+Liberado id=25 @24 +1B
+> freeid 27
+Liberado id=27 @26 +1B
+> freeid 29
+Liberado id=29 @28 +1B
+> freeid 31
+Liberado id=31 @30 +1B
+> freeid 33
+Liberado id=33 @32 +1B
+> freeid 35
+Liberado id=35 @34 +1B
+> freeid 37
+Liberado id=37 @36 +1B
+> freeid 39
+Liberado id=39 @38 +1B
+> freeid 41
+Liberado id=41 @40 +1B
+> freeid 43
+Liberado id=43 @42 +1B
+> freeid 45
+Liberado id=45 @44 +1B
+> freeid 47
+Liberado id=47 @46 +1B
+> freeid 49
+Liberado id=49 @48 +1B
+> freeid 51
+Liberado id=51 @50 +1B
+> freeid 53
+Liberado id=53 @52 +1B
+> freeid 55
+Liberado id=55 @54 +1B
+> freeid 57
+Liberado id=57 @56 +1B
+> freeid 59
+Liberado id=59 @58 +1B
+> freeid 61
+Liberado id=61 @60 +1B
+> freeid 63
+Liberado id=63 @62 +1B
+> freeid 65
+Liberado id=65 @64 +1B
+> freeid 67
+Liberado id=67 @66 +1B
+> freeid 69
+Liberado id=69 @68 +1B
+> show
+Mapa de Memória (128 bytes)
+----------------------------------------------------------------------------------------------------------------------------------
+[.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#..........................................................]
+[.2.4.6.8.A.C.E.G.I.K.M.O.Q.S.U.W.Y.a.c.e.g.i.k.m.o.q.s.u.w.y.0.2.4.6.8..........................................................]
+----------------------------------------------------------------------------------------------------------------------------------
+
+Blocos ativos: [id=2] @1 +1B (usado=1B) | [id=4] @3 +1B (usado=1B) | [id=6] @5 +1B (usado=1B) | [id=8] @7 +1B (usado=1B) | [id=10] @9 +1B (usado=1B) | [id=12] @11 +1B (usado=1B) | [id=14] @13 +1B (usado=1B) | [id=16] @15 +1B (usado=1B) | [id=18] @17 +1B (usado=1B) | [id=20] @19 +1B (usado=1B) | [id=22] @21 +1B (usado=1B) | [id=24] @23 +1B (usado=1B) | [id=26] @25 +1B (usado=1B) | [id=28] @27 +1B (usado=1B) | [id=30] @29 +1B (usado=1B) | [id=32] @31 +1B (usado=1B) | [id=34] @33 +1B (usado=1B) | [id=36] @35 +1B (usado=1B) | [id=38] @37 +1B (usado=1B) | [id=40] @39 +1B (usado=1B) | [id=42] @41 +1B (usado=1B) | [id=44] @43 +1B (usado=1B) | [id=46] @45 +1B (usado=1B) | [id=48] @47 +1B (usado=1B) | [id=50] @49 +1B (usado=1B) | [id=52] @51 +1B (usado=1B) | [id=54] @53 +1B (usado=1B) | [id=56] @55 +1B (usado=1B) | [id=58] @57 +1B (usado=1B) | [id=60] @59 +1B (usado=1B) | [id=62] @61 +1B (usado=1B) | [id=64] @63 +1B (usado=1B) | [id=66] @65 +1B (usado=1B) | [id=68] @67 +1B (usado=1B) | [id=70] @69 +1B (usado=1B)
+== Estatísticas ==
+Tamanho total: 128 bytes
+Ocupado: 35 bytes | Livre: 93 bytes
+Buracos (fragmentação externa): 36
+Maior buraco livre: 58 bytes
+Uso efetivo: 27.34%
+> defrag opt
+Defrag OPT (k=35, em empate com k=0, k=1, k=2, k=3, k=4, k=5, k=6, k=7, k=8, k=9, k=10, k=11, k=12, k=13, k=14, k=15, k=16, k=17, k=18, k=19, k=20, k=21, k=22, k=23, k=24, k=25, k=26, k=27, k=28, k=29, k=30, k=31, k=32, k=33, k=34): blocos movidos: 35 | memória deslocada: 35 B
+Layout final: id=2 @0 +1B, id=4 @1 +1B, id=6 @2 +1B, id=8 @3 +1B, id=10 @4 +1B, id=12 @5 +1B, id=14 @6 +1B, id=16 @7 +1B, id=18 @8 +1B, id=20 @9 +1B, id=22 @10 +1B, id=24 @11 +1B, id=26 @12 +1B, id=28 @13 +1B, id=30 @14 +1B, id=32 @15 +1B, id=34 @16 +1B, id=36 @17 +1B, id=38 @18 +1B, id=40 @19 +1B, id=42 @20 +1B, id=44 @21 +1B, id=46 @22 +1B, id=48 @23 +1B, id=50 @24 +1B, id=52 @25 +1B, id=54 @26 +1B, id=56 @27 +1B, id=58 @28 +1B, id=60 @29 +1B, id=62 @30 +1B, id=64 @31 +1B, id=66 @32 +1B, id=68 @33 +1B, id=70 @34 +1B
+> show
+Mapa de Memória (128 bytes)
+----------------------------------------------------------------------------------------------------------------------------------
+[###################################.............................................................................................]
+[2468ACEGIKMOQSUWYacegikmoqsuwy02468.............................................................................................]
+----------------------------------------------------------------------------------------------------------------------------------
+
+Blocos ativos: [id=2] @0 +1B (usado=1B) | [id=4] @1 +1B (usado=1B) | [id=6] @2 +1B (usado=1B) | [id=8] @3 +1B (usado=1B) | [id=10] @4 +1B (usado=1B) | [id=12] @5 +1B (usado=1B) | [id=14] @6 +1B (usado=1B) | [id=16] @7 +1B (usado=1B) | [id=18] @8 +1B (usado=1B) | [id=20] @9 +1B (usado=1B) | [id=22] @10 +1B (usado=1B) | [id=24] @11 +1B (usado=1B) | [id=26] @12 +1B (usado=1B) | [id=28] @13 +1B (usado=1B) | [id=30] @14 +1B (usado=1B) | [id=32] @15 +1B (usado=1B) | [id=34] @16 +1B (usado=1B) | [id=36] @17 +1B (usado=1B) | [id=38] @18 +1B (usado=1B) | [id=40] @19 +1B (usado=1B) | [id=42] @20 +1B (usado=1B) | [id=44] @21 +1B (usado=1B) | [id=46] @22 +1B (usado=1B) | [id=48] @23 +1B (usado=1B) | [id=50] @24 +1B (usado=1B) | [id=52] @25 +1B (usado=1B) | [id=54] @26 +1B (usado=1B) | [id=56] @27 +1B (usado=1B) | [id=58] @28 +1B (usado=1B) | [id=60] @29 +1B (usado=1B) | [id=62] @30 +1B (usado=1B) | [id=64] @31 +1B (usado=1B) | [id=66] @32 +1B (usado=1B) | [id=68] @33 +1B (usado=1B) | [id=70] @34 +1B (usado=1B)
+== Estatísticas ==
+Tamanho total: 128 bytes
+Ocupado: 35 bytes | Livre: 93 bytes
+Buracos (fragmentação externa): 1
+Maior buraco livre: 93 bytes
+Uso efetivo: 27.34%

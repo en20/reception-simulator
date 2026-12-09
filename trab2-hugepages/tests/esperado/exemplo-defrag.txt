@@ -1,0 +1,13 @@
+> init 64
+Memória inicializada com 64 bytes (1 bloco livre @0 +64B)
+> alloc 10 first
+Alocado id=1 @0 +10B (first fit, buraco @0 +64B)
+> alloc 8 first
+Alocado id=2 @10 +8B (first fit, buraco @10 +54B)
+> alloc 6 first
+Alocado id=3 @18 +6B (first fit, buraco @18 +46B)
+> freeid 2
+Liberado id=2 @10 +8B
+> defrag opt
+Defrag OPT (k=2, em empate com k=1): blocos movidos: 1 | memória deslocada: 6 B
+Layout final: id=1 @0 +10B, id=3 @10 +6B

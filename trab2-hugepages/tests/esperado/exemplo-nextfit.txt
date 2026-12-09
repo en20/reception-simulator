@@ -1,0 +1,14 @@
+> init 32
+Memória inicializada com 32 bytes (1 bloco livre @0 +32B)
+> alloc 8 next
+Alocado id=1 @0 +8B (next fit, buraco @0 +32B) | ponteiro: @0 -> @8
+> alloc 8 next
+Alocado id=2 @8 +8B (next fit, buraco @8 +24B) | ponteiro: @8 -> @16
+> alloc 8 next
+Alocado id=3 @16 +8B (next fit, buraco @16 +16B) | ponteiro: @16 -> @24
+> freeid 1
+Liberado id=1 @0 +8B
+> alloc 4 next
+Alocado id=4 @24 +4B (next fit, buraco @24 +8B) | ponteiro: @24 -> @28
+> alloc 6 next
+Alocado id=5 @0 +6B (next fit, buraco @0 +8B) | ponteiro: @28 -> @6

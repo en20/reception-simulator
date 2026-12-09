@@ -1,0 +1,22 @@
+> init 100
+Memória inicializada com 100 bytes (1 bloco livre @0 +100B)
+> alloc 20 first
+Alocado id=1 @0 +20B (first fit, buraco @0 +100B)
+> alloc 10 first
+Alocado id=2 @20 +10B (first fit, buraco @20 +80B)
+> alloc 30 first
+Alocado id=3 @30 +30B (first fit, buraco @30 +70B)
+> alloc 10 first
+Alocado id=4 @60 +10B (first fit, buraco @60 +40B)
+> alloc 15 first
+Alocado id=5 @70 +15B (first fit, buraco @70 +30B)
+> freeid 1
+Liberado id=1 @0 +20B
+> freeid 3
+Liberado id=3 @30 +30B
+> alloc 12 first
+Alocado id=6 @0 +12B (first fit, buraco @0 +20B)
+> alloc 18 first
+Alocado id=7 @30 +18B (first fit, buraco @30 +30B)
+> alloc 25 first
+Erro: sem espaço contíguo para 25 bytes (livre total: 35, maior buraco: 15)

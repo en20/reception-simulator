@@ -1,0 +1,31 @@
+===== Teste: Simulador de Alocação de Memória — normal × Huge Pages =====
+Memória simulada: 1024 MiB | alloc/free: 20000 ops | acessos: 20000000 | semente: 42 | repetições: 3
+
+rodada 1/3  normal  total    4295.6 ms  (páginas normais de 4 KiB)
+rodada 1/3  huge    total    3151.3 ms  (Huge Pages de 2 MiB (Transparent Huge Pages, madvise))
+rodada 2/3  huge    total    3038.7 ms  (Huge Pages de 2 MiB (Transparent Huge Pages, madvise))
+rodada 2/3  normal  total    3894.3 ms  (páginas normais de 4 KiB)
+rodada 3/3  normal  total    4429.1 ms  (páginas normais de 4 KiB)
+rodada 3/3  huge    total    2977.4 ms  (Huge Pages de 2 MiB (Transparent Huge Pages, madvise))
+
+Média de 3 rodada(s), em milissegundos:
+
+Fase                         Normal (4 KiB)   Huge Pages (2 MiB)    Ganho
+-------------------------- ----------------   ------------------  -------
+init (zerar a memória)                597.5                151.5    3.94x
+alloc/free                            795.5                729.0    1.09x
+acessos aleatórios                   2702.4               2075.9    1.30x
+defrag opt                            110.9                 99.5    1.11x
+TOTAL                                4206.3               3055.8    1.38x
+
+Faltas de página (minor)             262168                  513
+Memória em Huge Pages                 0 MiB             1024 MiB
+
+Versão normal: páginas normais de 4 KiB
+Versão huge:   Huge Pages de 2 MiB (Transparent Huge Pages, madvise)
+Operações: 11004 allocs, 869 allocs sem espaço, 8996 frees
+Checksum: normal f4e2164c001f27a1 | huge f4e2164c001f27a1 -> iguais (mesmo resultado nas duas versões)
+
+Tempo de execução normal:          4206.3 ms
+Tempo de execução com Huge Pages:  3055.8 ms
+Melhora: 1.38x mais rápido (27.4% menos tempo)

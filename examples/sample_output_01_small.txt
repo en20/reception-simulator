@@ -1,0 +1,14 @@
+==================================================================
+>> Cenário 01_small: 10 clientes, paciência de 100 ms
+>> Comando: bin/attendance 10 100
+[Analista] PIDs: 65548 65549 65550 65551 65552 65553 65554 65555 65556 65557
+===== Relatório do Atendimento =====
+N (clientes pedidos):    10
+X (paciência, ms):       100
+Clientes criados:        10
+Clientes atendidos:      10
+Clientes satisfeitos:    10
+Clientes não atendidos:  0
+Despertares do Analista: 1
+Taxa de satisfação:      1.000000 (100.00%)
+Tempo total de execução: 10.817 ms
