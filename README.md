@@ -7,11 +7,58 @@ Este repositório tem os dois trabalhos práticos, ambos em C para Linux:
 | **Trabalho 1**: Simulador de Atendimento (threads com troca de contexto, processos, semáforos) | [`docs/descfinal.pdf`](docs/descfinal.pdf) | raiz do repositório (este README) |
 | **Trabalho 2**: Simulador de Alocação de Memória com Huge Pages (tempo normal x Huge Pages) | [`docs/trab2.pdf`](docs/trab2.pdf) | [`trab2-hugepages/`](trab2-hugepages/README.md) |
 
-Para a apresentação, que é feita junto com o Trabalho 1:
+---
+
+# 🎯 COMO RODAR NA APRESENTAÇÃO
+
+> Tudo a partir da raiz do repositório (`cd ~/reception-simulator`). Requisitos: Linux, `gcc`, `make`.
+
+## ▶️ Trabalho 1: Simulador de Atendimento
 
 ```sh
-make test && make run N=20 X=100                      # Trabalho 1
-cd trab2-hugepages && make && make test && make bench # Trabalho 2: mostra a melhora
+make clean && make && make test     # 1. compila e roda todos os testes
+
+./bin/attendance 30 100             # 2. execução normal: N=30 clientes, paciência X=100 ms
+./bin/attendance 200 1              # 3. paciência curta: aparecem clientes insatisfeitos
+./bin/attendance 20 0               #    paciência zero: taxa sempre 0%
+
+./bin/attendance 0 100              # 4. modo infinito: aperte  s  para encerrar
+```
+
+Uso: `./bin/attendance N X`. `N` é o número de clientes (`0` = infinitos) e `X` é a paciência
+em ms da prioridade baixa (a prioridade alta tem `X/2`).
+
+**Durante o modo infinito**, abra um segundo terminal (na mesma pasta) para mostrar o que está
+acontecendo:
+
+```sh
+ps -o pid,stat,comm -C attendance,analyst,client   # analyst com STAT "T" = dormindo
+ls /dev/shm | grep sem                              # semáforos sem_atend e sem_block
+head lng.txt                                        # PIDs esperando o Analista
+```
+
+Ao apertar `s`, o Analista é acordado até esvaziar o `lng.txt`. Depois o programa imprime a
+taxa de satisfação (só os clientes atendidos) e o tempo total.
+
+## ▶️ Trabalho 2: Simulador de Memória com Huge Pages
+
+```sh
+cd trab2-hugepages
+make && make test                              # 1. compila e roda os testes
+./bin/memsim roteiros/exemplo-enunciado.cmd    # 2. mostra o simulador funcionando
+make bench                                     # 3. TESTE DO ENUNCIADO (~30 s): tempo normal x Huge Pages
+```
+
+No fim, o `make bench` imprime o **tempo de execução normal**, o **tempo com Huge Pages**, a
+**melhora** e o mesmo checksum nas duas versões.
+
+Variações (opcionais):
+
+```sh
+make bench MEM=512 ACESSOS=10000000 REPETICOES=1   # versão rápida (~5 s)
+./bin/memsim                                       # interativo: init 64, alloc 10 first, show, paginas (Ctrl+D sai)
+make hugepages && make bench                       # usa o pool hugetlbfs (pede sudo e 2 GiB livres)
+sudo sysctl vm.nr_hugepages=0                      # devolve as Huge Pages reservadas
 ```
 
 ---
