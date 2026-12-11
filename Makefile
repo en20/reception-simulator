@@ -52,7 +52,11 @@ $(BIN_DIR)/analyst: $(addprefix $(BUILD_DIR)/,$(ANALYST_OBJS)) | $(BIN_DIR)
 	$(CC) $(LDFLAGS) -o $@ $^ $(LDLIBS)
 
 # The provided client is compiled exactly as given (no extra warnings).
+# Performance: it is linked statically, so each exec skips the dynamic loader
+# (loading and relocating libc), which is a large part of creating a client.
+# The source is unchanged. Falls back to a normal link if static libc is missing.
 $(BIN_DIR)/client: $(SRC_DIR)/client.c | $(BIN_DIR)
+	$(CC) -std=gnu11 -O2 -static $(LDFLAGS) -o $@ $< $(LDLIBS) 2>/dev/null || \
 	$(CC) -std=gnu11 -O2 $(LDFLAGS) -o $@ $< $(LDLIBS)
 
 $(BUILD_DIR)/%.o: $(SRC_DIR)/%.c | $(BUILD_DIR)

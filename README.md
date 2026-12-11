@@ -172,6 +172,11 @@ Tempo total de execução: 10.817 ms
   para qualquer `N`, não só `N = 0`).
 - **Sinais**: `SIGINT` (Ctrl+C) e `SIGTERM` encerram o programa da mesma forma que a
   tecla `s`.
+- **Desempenho** (o tempo total entra na nota): o cliente é linkado de forma estática
+  (o código não muda, mas cada `exec` evita carregar a libc dinâmica); os clientes são
+  criados com `vfork` (não copia as tabelas de páginas, já que o filho só faz `exec`); e o
+  *timer slack* do processo é reduzido para 1 ns com `prctl`, herdado pelos clientes, para
+  que o `usleep` de 1–15 µs não durma ~50 µs a mais.
 - **Escalonador cooperativo** (não preemptivo): o enunciado pede que o escalonador seja
   implementado; a escolha por um escalonador cooperativo é uma interpretação nossa.
 

@@ -33,6 +33,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sys/prctl.h>
 #include <sys/select.h>
 #include <sys/stat.h>
 #include <sys/wait.h>
@@ -241,19 +242,26 @@ static double patience_for(const attendance_t *app, priority_t priority)
 }
 
 /* Forks a Client and waits (cooperatively) until it suspends itself after
- * writing the demand file. Returns its PID, or -1 on failure. */
+ * writing the demand file. Returns its PID, or -1 on failure.
+ *
+ * Performance: vfork() instead of fork(). The child only calls exec, so
+ * copying the parent's page tables (fork) is wasted work; with vfork the
+ * child borrows the parent's memory until exec. The parent is suspended only
+ * until the exec happens. After vfork the child may only call exec or _exit
+ * (and async-signal-safe functions such as write), so no perror()/stdio. */
 static pid_t spawn_suspended_client(attendance_t *app)
 {
     pid_t pid;
-    while ((pid = fork()) < 0) {
+    while ((pid = vfork()) < 0) {
         if (errno != EAGAIN)
             return -1;
         uthread_yield_idle(); /* process table momentarily full */
     }
 
     if (pid == 0) {
+        static const char message[] = "exec do cliente falhou\n";
         execl(app->client_path, "client", (char *)NULL);
-        perror("exec do cliente");
+        write(STDERR_FILENO, message, sizeof message - 1);
         _exit(EXEC_FAILURE_EXIT_CODE);
     }
 
@@ -570,6 +578,12 @@ int main(int argc, char **argv)
         return EXIT_USAGE_ERROR;
     }
 
+    /* Performance: the kernel may delay timers (usleep) by up to the "timer
+     * slack" (50 us by default) to group wake-ups. The slack is inherited by
+     * the Client processes, whose usleep() asks for only 1-15 us, so the
+     * default slack would make every service several times longer than its
+     * demand. 1 ns = timers fire as close as possible to the requested time. */
+    prctl(PR_SET_TIMERSLACK, 1UL, 0, 0, 0);
     install_signal_handlers();
     atexit(restore_terminal);
     srand((unsigned)time(NULL) ^ (unsigned)getpid());
